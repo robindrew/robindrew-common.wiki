@@ -20,7 +20,7 @@ public class MyFirstService extends AbstractService {
 	private final JettyComponent jetty = new BasicJettyComponent();
 	private final LoggingComponent logging = new LoggingComponent();
 
-	public MicroService(String[] args) {
+	public MyFirstService(String[] args) {
 		super(args);
 	}
 
