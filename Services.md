@@ -37,6 +37,12 @@ public class MyFirstService extends AbstractService {
 	}
 }
 ```
+### Properties File
+Because a properties file is common to virtually every application you write, I use the PropertiesComponent by default. The details of this component are given below, but for quick-start purposes create the following empty file:
+
+* `src/main/resources/config/instance1/common.properties`
+
+Make sure the folder `src/main/resources` is included on the classpath.
 
 ### Command Line Arguments
 Once this class has been created, all you need to do is run it! Not quite as simple as it sounds, as there are a few mandatory parameters (typically set by system properties):
@@ -49,7 +55,7 @@ service.port | The base port number (jetty, debug, jmx etc should be offset from
 service.log.dir | The log directory
 user.timezone | Must be UTC (forces all logs and timestamps to be consistent)
 
-For example:
+For example (JVM arguments):
 ```
 -Duser.timezone=UTC
 -Dservice.name=MyFirst
