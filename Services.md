@@ -1,1 +1,61 @@
-Like most Java developers I am regularly writing microservices.
+Like most Java developers I am regularly writing microservices. There are so many basic features of microservices, that I decided to write my own mini-framework to speed up writing new ones and provide consistency between them all.
+
+In some ways this is similar to Spring Boot in that it speeds up development of applications, and although my approach is of course different in so many ways.
+
+## Main class
+The first step is to create the main class. There is a basic template for this:
+```
+public class MyFirstService extends AbstractService {
+
+	/**
+	 * Entry point for the service.
+	 */
+	public static void main(String[] args) {
+		MyFirstService service = new MyFirstService(args);
+		service.startAsync();
+	}
+
+	private final HeartbeatComponent heartbeat = new HeartbeatComponent();
+	private final PropertiesComponent properties = new PropertiesComponent();
+	private final JettyComponent jetty = new BasicJettyComponent();
+	private final LoggingComponent logging = new LoggingComponent();
+
+	public MicroService(String[] args) {
+		super(args);
+	}
+
+	@Override
+	protected void startupService() throws Exception {
+		start(properties);
+		start(logging);
+		start(heartbeat);
+		start(jetty);
+	}
+
+	@Override
+	protected void shutdownService() throws Exception {
+		stop(jetty);
+		stop(heartbeat);
+	}
+}
+```
+
+### Command Line Arguments
+Once this class has been created, all you need to do is run it! Not quite as simple as it sounds, as there are a few mandatory parameters (typically set by system properties):
+
+Parameter | Description
+------------ | -------------
+service.name | The service name (e.g. MyFirst)
+service.instance | The instance number (starting from 1)
+service.port | The base port number (jetty, debug, jmx etc should be offset from this)
+service.log.dir | The log directory
+user.timezone | Must be UTC (forces all logs and timestamps to be consistent)
+
+For example:
+```
+-Duser.timezone=UTC
+-Dservice.name=MyFirst
+-Dservice.port=8860
+-Dservice.instance=1
+-Dservice.log.dir=.
+```
