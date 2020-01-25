@@ -59,3 +59,7 @@ For example:
 -Dservice.instance=1
 -Dservice.log.dir=.
 ```
+
+Once the class is running, view the admin page at http://localhost:8860/ to see the available pages.
+* MBean - this page provides a UI for accessing all the platform and custom MBeans
+* System - this page provides an overview of the JVM and system it is running on (memory, disk space, threads, etc)
