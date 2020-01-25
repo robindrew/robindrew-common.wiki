@@ -1,7 +1,10 @@
 Like most Java developers I am regularly writing microservices. There are so many basic features of microservices, that I decided to write my own mini-framework to speed up writing new ones and provide consistency between them all.
 
+### Components
+Just before we dive in, I will mention components. When you write a service, it will comprise many components, ideally each encapsulating a key feature of the service's functionality. Both my service and component classes are built on top of the [Google Guava Service](https://github.com/google/guava/wiki/ServiceExplained) which provides them with a lifecycle (e.g. startup and shutdown).
+
 ## Main class
-The first step is to create the main class. There is a basic template for this:
+Ok, so lets just write some code. The first step is to create the main class. There is a basic template for this:
 ```
 public class MyFirstService extends AbstractService {
 
