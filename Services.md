@@ -42,12 +42,12 @@ Because a properties file is common to virtually every application you write, I 
 
 * `src/main/resources/config/instance1/common.properties`
 
-Make sure the folder `src/main/resources` is included on the classpath.
+Make sure the folder `src/main/resources` is included on the classpath. The `instance#` folder is numbered from the `service.instance` property detailed below.
 
 ### Command Line Arguments
-Once this class has been created, all you need to do is run it! Not quite as simple as it sounds, as there are a few mandatory parameters (typically set by system properties):
+Once this class has been created, all you need to do is run it! Not quite as simple as it sounds, as there are a few mandatory property (typically set by system properties, cannot be in the properties file):
 
-Parameter | Description
+Property | Description
 ------------ | -------------
 service.name | The service name (e.g. MyFirst)
 service.instance | The instance number (starting from 1)
