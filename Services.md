@@ -1,7 +1,5 @@
 Like most Java developers I am regularly writing microservices. There are so many basic features of microservices, that I decided to write my own mini-framework to speed up writing new ones and provide consistency between them all.
 
-In some ways this is similar to Spring Boot in that it speeds up development of applications, and although my approach is of course different in so many ways.
-
 ## Main class
 The first step is to create the main class. There is a basic template for this:
 ```
